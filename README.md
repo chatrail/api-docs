@@ -3,7 +3,7 @@
 Machine-readable specification for the [ChatRail](https://www.chatrail.dev) WhatsApp API.
 
 ChatRail is a WhatsApp API for developers. Link a number you already own, hit a REST
-endpoint, and you are sending — no app review, no template approval, no waiting weeks
+endpoint, and you are sending — [no app review](https://www.chatrail.dev/whatsapp-api-without-meta-approval), no template approval, no waiting weeks
 for WhatsApp to say yes.
 
 - **Documentation:** https://www.chatrail.dev/docs
@@ -23,12 +23,14 @@ Only the `status` field ever claims WhatsApp delivered anything, and `queued`,
 `submitted`, `sent`, `delivered` and `read` are deliberately distinct values. If you
 are building anything with a delivery guarantee, poll or subscribe to status changes
 rather than treating the send response as one.
+[What sent, delivered and read mean](https://www.chatrail.dev/guides/whatsapp-sent-delivered-read) has the detail.
 
 ### A retry must not send twice
 
 Send an `Idempotency-Key` on every send. A replay returns the original response instead
 of sending again. A concurrent duplicate with the same key is told to retry rather than
 being allowed to race, so two workers cannot both deliver the same message.
+[Preventing duplicate WhatsApp messages](https://www.chatrail.dev/guides/prevent-duplicate-whatsapp-messages) walks through it.
 
 ## Using this spec
 
@@ -65,7 +67,8 @@ Create and manage keys in the dashboard: https://www.chatrail.dev/dashboard
 ## Webhooks
 
 Inbound messages and lifecycle events are delivered to your endpoint as signed
-webhooks. Deliveries that fail are retried and can be replayed.
+webhooks. Deliveries that fail are retried and can be replayed. The
+[webhook handler tutorial](https://www.chatrail.dev/tutorials/webhook-handler) shows a handler that verifies and deduplicates them.
 
 Verify the signature before acting on a payload — see
 https://www.chatrail.dev/guides/verify-whatsapp-webhook-signature
@@ -73,6 +76,8 @@ https://www.chatrail.dev/guides/verify-whatsapp-webhook-signature
 ## Related
 
 - MCP server: https://github.com/chatrail/chatrail_mcp
+- Quickstart: https://www.chatrail.dev/quickstart
+- WhatsApp APIs compared: https://www.chatrail.dev/compare
 - WhatsApp sending is not affiliated with, authorised by, or endorsed by WhatsApp or Meta.
 
 ## Note for maintainers
